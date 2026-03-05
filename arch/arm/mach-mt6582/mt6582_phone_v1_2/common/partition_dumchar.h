@@ -1,0 +1,83 @@
+/* Copyright Statement:
+ *
+ * This software/firmware and related documentation ("MediaTek Software") are
+ * protected under relevant copyright laws. The information contained herein
+ * is confidential and proprietary to MediaTek Inc. and/or its licensors.
+ * Without the prior written permission of MediaTek inc. and/or its licensors,
+ * any reproduction, modification, use or disclosure of MediaTek Software,
+ * and information contained herein, in whole or in part, shall be strictly prohibited.
+ */
+/* MediaTek Inc. (C) 2012. All rights reserved.
+ *
+ * BY OPENING THIS FILE, RECEIVER HEREBY UNEQUIVOCALLY ACKNOWLEDGES AND AGREES
+ * THAT THE SOFTWARE/FIRMWARE AND ITS DOCUMENTATIONS ("MEDIATEK SOFTWARE")
+ * RECEIVED FROM MEDIATEK AND/OR ITS REPRESENTATIVES ARE PROVIDED TO RECEIVER ON
+ * AN "AS-IS" BASIS ONLY. MEDIATEK EXPRESSLY DISCLAIMS ANY AND ALL WARRANTIES,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NONINFRINGEMENT.
+ * NEITHER DOES MEDIATEK PROVIDE ANY WARRANTY WHATSOEVER WITH RESPECT TO THE
+ * SOFTWARE OF ANY THIRD PARTY WHICH MAY BE USED BY, INCORPORATED IN, OR
+ * SUPPLIED WITH THE MEDIATEK SOFTWARE, AND RECEIVER AGREES TO LOOK ONLY TO SUCH
+ * THIRD PARTY FOR ANY WARRANTY CLAIM RELATING THERETO. RECEIVER EXPRESSLY ACKNOWLEDGES
+ * THAT IT IS RECEIVER'S SOLE RESPONSIBILITY TO OBTAIN FROM ANY THIRD PARTY ALL PROPER LICENSES
+ * CONTAINED IN MEDIATEK SOFTWARE. MEDIATEK SHALL ALSO NOT BE RESPONSIBLE FOR ANY MEDIATEK
+ * SOFTWARE RELEASES MADE TO RECEIVER'S SPECIFICATION OR TO CONFORM TO A PARTICULAR
+ * STANDARD OR OPEN FORUM. RECEIVER'S SOLE AND EXCLUSIVE REMEDY AND MEDIATEK'S ENTIRE AND
+ * CUMULATIVE LIABILITY WITH RESPECT TO THE MEDIATEK SOFTWARE RELEASED HEREUNDER WILL BE,
+ * AT MEDIATEK'S OPTION, TO REVISE OR REPLACE THE MEDIATEK SOFTWARE AT ISSUE,
+ * OR REFUND ANY SOFTWARE LICENSE FEES OR SERVICE CHARGE PAID BY RECEIVER TO
+ * MEDIATEK FOR SUCH MEDIATEK SOFTWARE AT ISSUE.
+ *
+ * The following software/firmware and/or related documentation ("MediaTek Software")
+ * have been modified by MediaTek Inc. All revisions are subject to any receiver's
+ * applicable license agreements with MediaTek Inc.
+ */
+#include <linux/module.h>
+#include "partition_define.h"
+struct excel_info PartInfo[PART_NUM]={
+			{"preloader",12582912,0x0, EMMC, 0,BOOT_1},
+			{"mbr",524288,0xc00000, EMMC, 0,USER},
+			{"ebr1",524288,0xc80000, EMMC, 1,USER},
+			{"misc2",8388608,0xd00000, EMMC, 0,USER},
+			{"pro_info",3145728,0x1500000, EMMC, 0,USER},
+			{"nvram",5242880,0x1800000, EMMC, 0,USER},
+			{"protect_f",10485760,0x1d00000, EMMC, 2,USER},
+			{"protect_s",10485760,0x2700000, EMMC, 3,USER},
+			{"seccfg",131072,0x3100000, EMMC, 0,USER},
+			{"uboot",393216,0x3120000, EMMC, 0,USER},
+			{"laf",33554432,0x3180000, EMMC, 0,USER},
+			{"bootimg",16777216,0x5180000, EMMC, 0,USER},
+			{"recovery",16777216,0x6180000, EMMC, 0,USER},
+			{"sec_ro",6291456,0x7180000, EMMC, 4,USER},
+			{"misc",524288,0x7780000, EMMC, 0,USER},
+			{"logo",3145728,0x7800000, EMMC, 0,USER},
+			{"ebr2",524288,0x7b00000, EMMC, 0,USER},
+			{"ebr3",524288,0x7b80000, EMMC, 0,USER},
+			{"expdb",10485760,0x7c00000, EMMC, 0,USER},
+			{"tee1",5242880,0x8600000, EMMC, 0,USER},
+			{"tee2",5242880,0x8b00000, EMMC, 0,USER},
+			{"persist_lg",8388608,0x9000000, EMMC, 5,USER},
+			{"persist",6291456,0x9800000, EMMC, 6,USER},
+			{"mpt",23068672,0x9e00000, EMMC, 7,USER},
+			{"lgfota",10485760,0xb400000, EMMC, 0,USER},
+			{"cust",104857600,0xbe00000, EMMC, 8,USER},
+			{"rct",1048576,0x12200000, EMMC, 0,USER},
+			{"factory",20971520,0x12300000, EMMC, 0,USER},
+			{"android",2147483648,0x13700000, EMMC, 9,USER},
+			{"cache",536870912,0x93700000, EMMC, 10,USER},
+			{"usrdata",4799594496,0xb3700000, EMMC, 11,USER},
+			{"bmtpool",22020096,0xFFFF00a8, EMMC, 0,USER},
+ };
+EXPORT_SYMBOL(PartInfo);
+
+#ifdef  CONFIG_MTK_EMMC_SUPPORT
+struct MBR_EBR_struct MBR_EBR_px[MBR_COUNT]={
+	{"mbr", {1, 2, 3, 4, }},
+	{"ebr1", {5, 6, 7, }},
+	{"ebr2", {8, 9, 10, }},
+	{"ebr3", {11, }},
+};
+
+EXPORT_SYMBOL(MBR_EBR_px);
+#endif
+
